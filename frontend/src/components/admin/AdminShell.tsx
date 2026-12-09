@@ -27,9 +27,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   if (!ready || !user)
     return (
-      <div className="grid min-h-screen place-items-center">
-        <div className="size-10 animate-spin rounded-full border-4 border-turq-200 border-t-turq-600" />
-      </div>
+      <>
+        <div className="grid min-h-screen place-items-center">
+          <div className="size-10 animate-spin rounded-full border-4 border-turq-200 border-t-turq-600" />
+        </div>
+        {/* keep the page in the tree (hidden) so Next.js can prerender/validate it; data loads client-side with the token */}
+        <div hidden>{children}</div>
+      </>
     );
 
   const nav = (

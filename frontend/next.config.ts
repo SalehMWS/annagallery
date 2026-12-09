@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const api = new URL(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000");
 
 const nextConfig: NextConfig = {
+  output: "standalone", // small self-contained server for docker
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

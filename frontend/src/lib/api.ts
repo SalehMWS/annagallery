@@ -1,4 +1,7 @@
+/** Public API URL (browser). */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+/** Server-side calls can use a private address, e.g. http://backend:8000 inside docker. */
+const BASE = typeof window === "undefined" ? (process.env.API_INTERNAL_URL ?? API_URL).replace(/\/$/, "") : API_URL;
 
 export class ApiError extends Error {
   constructor(
@@ -23,7 +26,7 @@ export async function api<T>(path: string, init: RequestInit & { token?: string 
   const isForm = typeof FormData !== "undefined" && rest.body instanceof FormData;
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`, {
+    res = await fetch(`${BASE}${path}`, {
       ...rest,
       headers: {
         ...(isForm ? {} : { "Content-Type": "application/json" }),

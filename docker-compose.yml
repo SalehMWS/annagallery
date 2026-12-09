@@ -1,0 +1,54 @@
+# Production-like stack: Postgres + FastAPI + Next.js
+#   cp .env.example .env   (then edit secrets/domains)
+#   docker compose up -d --build
+#   docker compose exec backend python -m app.seed      # optional demo catalog
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: annagallery
+      POSTGRES_USER: anna
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-anna}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anna -d annagallery"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://anna:${POSTGRES_PASSWORD:-anna}@db:5432/annagallery
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      DEBUG: ${DEBUG:-false}
+      ADMIN_PHONES: ${ADMIN_PHONES:-["09120000000"]}
+      CORS_ORIGINS: '["${SITE_URL:-http://localhost:3000}"]'
+      PUBLIC_BASE_URL: ${API_URL:-http://localhost:8000}
+    volumes:
+      - media:/app/media
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:-http://localhost:3000}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      API_INTERNAL_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
+  media:
