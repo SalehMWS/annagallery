@@ -12,7 +12,7 @@ SHIP = {
 }
 
 
-def in_stock_variant(client, slug="white-basic-tee"):
+def in_stock_variant(client, slug="black-typography-tee"):
     p = client.get(f"/api/products/{slug}").json()
     return next(v for v in p["variants"] if v["stock"] >= 2), p
 
@@ -26,10 +26,10 @@ def test_utils():
 
 def test_catalog(client):
     cats = client.get("/api/categories").json()
-    assert len(cats) == 5 and all(c["product_count"] > 0 for c in cats)
+    assert len(cats) == 7 and all(c["product_count"] > 0 for c in cats)
     page = client.get("/api/products", params={"category": "pants", "sort": "price_asc"}).json()
     prices = [p["price"] for p in page["items"]]
-    assert prices == sorted(prices) and page["total"] == 4
+    assert prices == sorted(prices) and page["total"] == 3
     sale = client.get("/api/products", params={"on_sale": True}).json()["items"]
     assert sale and all(p["compare_at_price"] > p["price"] for p in sale)
     assert client.get("/api/products", params={"q": "جین"}).json()["total"] >= 2
@@ -79,10 +79,10 @@ def test_order_flow(client, customer, admin):
 
 
 def test_out_of_stock(client, customer):
-    v, _ = in_stock_variant(client, "navy-suit")
+    v, _ = in_stock_variant(client, "navy-lace-dress")
     r = client.post("/api/orders", headers=customer, json={**SHIP, "items": [{"variant_id": v["id"], "quantity": v["stock"] + 1}]})
     assert r.status_code == 409
-    v2, p2 = in_stock_variant(client, "navy-suit")
+    v2, p2 = in_stock_variant(client, "navy-lace-dress")
     assert v2["stock"] == v["stock"]  # nothing reserved on failure
 
 
