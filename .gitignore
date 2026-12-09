@@ -1,0 +1,24 @@
+# deps / builds
+node_modules/
+.next/
+out/
+dist/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+next-env.d.ts
+*.tsbuildinfo
+
+# env & data
+.env
+.env.local
+*.db
+backend/media/uploads/*
+!backend/media/uploads/.gitkeep
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
