@@ -168,7 +168,7 @@ def seed(reset: bool = False) -> None:
                 category_id=cats[cat].id,
                 is_featured=featured,
                 sold_count=rnd.randint(3, 120),
-                created_at=now - timedelta(days=len(PRODUCTS) - i, hours=rnd.randint(0, 23)),
+                created_at=now - timedelta(days=rnd.randint(1, 60), hours=rnd.randint(0, 23)),
                 images=[ProductImage(url=img(ph), sort_order=j) for j, ph in enumerate(photos)],
                 variants=[
                     Variant(size=sz, color_name=c, color_hex=C[c], stock=rnd.choice([0, 2, 5, 8, 12, 20]) if rnd.random() < 0.9 else 0)
