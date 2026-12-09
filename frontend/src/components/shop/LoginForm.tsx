@@ -75,7 +75,7 @@ export function LoginForm() {
           }}
         >
           <h1 className="mt-6 text-2xl font-black">ورود / ثبت‌نام</h1>
-          <p className="mt-2 text-sm leading-7 text-ink-soft">شماره موبایلت را وارد کن تا کد تأیید برایت ارسال شود.</p>
+          <p className="mt-2 text-sm leading-7 text-ink-soft">شماره موبایلت را وارد کن تا کد تأیید برایت ارسال شود</p>
           <label className="label mt-8" htmlFor="phone">
             شماره موبایل
           </label>
@@ -95,7 +95,7 @@ export function LoginForm() {
             {loading && <Loader2 className="size-4 animate-spin" />}
             دریافت کد تأیید
           </button>
-          <p className="mt-6 text-center text-xs leading-6 text-ink-soft">ورود شما به معنای پذیرش قوانین و حریم خصوصی آنا گالری است.</p>
+          <p className="mt-6 text-center text-xs leading-6 text-ink-soft">ورود شما به معنای پذیرش قوانین و حریم خصوصی آنا گالری است</p>
         </form>
       ) : (
         <form
@@ -110,7 +110,7 @@ export function LoginForm() {
           </button>
           <h1 className="mt-3 text-2xl font-black">کد تأیید را وارد کن</h1>
           <p className="mt-2 text-sm leading-7 text-ink-soft">
-            کد ۵ رقمی به شماره <b dir="ltr">{faNum(phone)}</b> ارسال شد.
+            کد ۵ رقمی به شماره <b dir="ltr">{faNum(phone)}</b> ارسال شد
           </p>
           {devCode && (
             <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">

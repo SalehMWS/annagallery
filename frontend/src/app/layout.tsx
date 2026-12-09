@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "آنا گالری | پوشاک، کیف و اکسسوری بانوان", template: "%s | آنا گالری" },
   description:
-    "آنا گالری؛ از کرمان، برای خانم‌هایی که استایلشان را جدی می‌گیرند. مجموعه‌ای از پوشاک، کیف و اکسسوری بانوان که با سلیقه و دقت انتخاب شده‌اند.",
+    "آنا گالری؛ از کرمان، برای خانم‌هایی که استایلشان را جدی می‌گیرند. مجموعه‌ای از پوشاک، کیف و اکسسوری بانوان که با سلیقه و دقت انتخاب شده‌اند",
   openGraph: { locale: "fa_IR", siteName: "آنا گالری", type: "website" },
 };
 

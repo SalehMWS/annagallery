@@ -75,7 +75,7 @@ export function CartDrawer() {
               <ShoppingBag className="size-10 text-turq-500" />
             </div>
             <p className="text-lg font-semibold">سبد خریدت خالیه!</p>
-            <p className="text-sm text-ink-soft">یه سر به جدیدترین‌های آنا گالری بزن.</p>
+            <p className="text-sm text-ink-soft">یه سر به جدیدترین‌های آنا گالری بزن</p>
             <Link href="/shop" onClick={() => setOpen(false)} className="btn-primary mt-2">
               شروع خرید
             </Link>

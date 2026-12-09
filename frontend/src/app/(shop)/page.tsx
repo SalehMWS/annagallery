@@ -81,11 +81,11 @@ function Intro() {
             ANNA GALLERY · KERMAN
           </p>
           <h2 className="mt-5 text-2xl leading-[1.7] font-black sm:text-3xl">
-            آنا گالری؛ از کرمان، برای خانم‌هایی که <span className="text-turq-600">استایلشان را جدی می‌گیرند.</span>
+            آنا گالری؛ از کرمان، برای خانم‌هایی که <span className="text-turq-600">استایلشان را جدی می‌گیرند</span>
           </h2>
           <p className="mt-6 text-base leading-9 text-ink-soft sm:text-lg sm:leading-10">
             اینجا مجموعه‌ای از پوشاک، کیف و اکسسوری بانوان را با سلیقه و دقت انتخاب کرده‌ایم تا بتوانی برای روزمرگی، مهمانی یا هر حال‌وهوای تازه‌ای،
-            چیزی شبیه خودت پیدا کنی. در آنا گالری دنبال تنوع، کیفیت و استایلی هستیم که حس خوب را به روزت اضافه کند.
+            چیزی شبیه خودت پیدا کنی. در آنا گالری دنبال تنوع، کیفیت و استایلی هستیم که حس خوب را به روزت اضافه کند
           </p>
           <Link href="/about" className="btn-ghost mt-6 text-turq-700">
             بیشتر درباره ما
@@ -142,7 +142,7 @@ function BagsBanner() {
             <br />
             استایلت را کامل می‌کنند
           </h2>
-          <p className="mt-5 max-w-md leading-8 text-turq-100/85">از کیف دستی چرم تا گردنبند مروارید؛ انتخاب‌هایی برای هر روز و هر مهمانی.</p>
+          <p className="mt-5 max-w-md leading-8 text-turq-100/85">از کیف دستی چرم تا گردنبند مروارید؛ انتخاب‌هایی برای هر روز و هر مهمانی</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/shop?category=bags" className="btn bg-bone-50 text-ink hover:bg-white">
               خرید کیف
@@ -181,7 +181,7 @@ function AboutTeaser() {
           <p className="mt-6 leading-9 text-ink-soft">
             آنا گالری از علاقه به استایل و سلیقهٔ خانم‌ها شکل گرفت؛ از این‌که هر خانم بتواند لباس، کیف و اکسسوری‌هایی پیدا کند که واقعاً شبیه خودش باشد. ما در
             کرمان مجموعه‌ای از پوشاک و اکسسوری بانوان را با دقت انتخاب می‌کنیم؛ نه صرفاً برای فروش، بلکه برای این‌که هر انتخاب، به استایل و حال‌وهوای صاحبش
-            نزدیک باشد.
+            نزدیک باشد
           </p>
           <Link href="/about" className="btn-dark mt-8">
             داستان ما

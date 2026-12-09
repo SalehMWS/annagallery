@@ -22,7 +22,7 @@ const FLOW: { key: OrderStatus; label: string; icon: typeof Check }[] = [
 ];
 
 export function OrderTimeline({ status }: { status: OrderStatus }) {
-  if (status === "cancelled") return <p className="rounded-2xl bg-rose/10 p-4 text-sm font-semibold text-rose">این سفارش لغو شده است.</p>;
+  if (status === "cancelled") return <p className="rounded-2xl bg-rose/10 p-4 text-sm font-semibold text-rose">این سفارش لغو شده است</p>;
   const idx = FLOW.findIndex((f) => f.key === status);
   return (
     <ol className="flex items-start">
@@ -69,7 +69,7 @@ export function OrderView({ code }: { code: string }) {
           <CircleCheckBig className="size-10 shrink-0" />
           <div>
             <p className="text-lg font-black">پرداخت با موفقیت انجام شد!</p>
-            <p className="mt-1 text-sm text-turq-100">از خریدت ممنونیم. سفارش شما به‌زودی از کرمان ارسال می‌شود.</p>
+            <p className="mt-1 text-sm text-turq-100">از خریدت ممنونیم. سفارش شما به‌زودی از کرمان ارسال می‌شود</p>
           </div>
         </div>
       )}

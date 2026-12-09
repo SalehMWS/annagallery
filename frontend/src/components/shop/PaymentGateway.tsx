@@ -56,7 +56,7 @@ export function PaymentGateway({ code }: { code: string }) {
       </div>
       <div className="space-y-4 p-8">
         <p className="rounded-2xl bg-amber-50 p-4 text-sm leading-7 text-amber-800 ring-1 ring-amber-200">
-          این یک درگاه آزمایشی است و مبلغی از حساب شما کسر نمی‌شود. برای راه‌اندازی واقعی، درگاه زرین‌پال یا IDPay در بک‌اند متصل می‌شود.
+          این یک درگاه آزمایشی است و مبلغی از حساب شما کسر نمی‌شود. برای راه‌اندازی واقعی، درگاه زرین‌پال یا IDPay در بک‌اند متصل می‌شود
         </p>
         {error && <p className="text-sm text-rose">{error}</p>}
         <button onClick={() => act("pay")} disabled={!!busy} className="btn-primary w-full py-4 text-base">

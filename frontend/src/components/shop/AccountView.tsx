@@ -100,7 +100,7 @@ export function AccountView() {
             <div className="h-40 animate-pulse rounded-3xl bg-bone-200" />
           ) : orders.length === 0 ? (
             <div className="card px-6 py-14 text-center">
-              <p className="font-bold">هنوز سفارشی ثبت نکرده‌ای.</p>
+              <p className="font-bold">هنوز سفارشی ثبت نکرده‌ای</p>
               <Link href="/shop" className="btn-primary mt-5">
                 شروع خرید
               </Link>

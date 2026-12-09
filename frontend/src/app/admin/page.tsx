@@ -73,7 +73,7 @@ export default function Dashboard() {
             موجودی رو به اتمام
           </h2>
           {s.low_stock.length === 0 ? (
-            <p className="mt-6 text-sm text-ink-soft">همه محصولات موجودی کافی دارند.</p>
+            <p className="mt-6 text-sm text-ink-soft">همه محصولات موجودی کافی دارند</p>
           ) : (
             <ul className="mt-4 divide-y divide-bone-100">
               {s.low_stock.map((l, i) => (

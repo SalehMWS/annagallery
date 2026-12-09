@@ -33,7 +33,7 @@ export async function Footer() {
         <div className="md:col-span-5">
           <Logo light />
           <p className="mt-5 max-w-sm text-sm leading-8 text-turq-100/75">
-            آنا گالری؛ از کرمان، برای استایلی که شبیه خودت است. مجموعه‌ای از پوشاک، کیف و اکسسوری بانوان که با سلیقه و دقت انتخاب شده‌اند.
+            آنا گالری؛ از کرمان، برای استایلی که شبیه خودت است. مجموعه‌ای از پوشاک، کیف و اکسسوری بانوان که با سلیقه و دقت انتخاب شده‌اند
           </p>
           <p className="mt-5 flex items-center gap-2 text-sm text-turq-200">
             <MapPin className="size-4" />
@@ -80,7 +80,7 @@ export async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-6 text-center text-xs text-turq-200/60">
-        © ۱۴۰۵ آنا گالری — تمامی حقوق محفوظ است.
+        © ۱۴۰۵ آنا گالری — تمامی حقوق محفوظ است
       </div>
     </footer>
   );

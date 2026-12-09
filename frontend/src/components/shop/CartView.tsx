@@ -45,7 +45,7 @@ export function CartView() {
           <ShoppingBag className="size-10 text-turq-500" />
         </div>
         <p className="text-xl font-bold">سبد خریدت خالیه!</p>
-        <p className="text-ink-soft">کلی انتخاب قشنگ منتظرته.</p>
+        <p className="text-ink-soft">کلی انتخاب قشنگ منتظرته</p>
         <Link href="/shop" className="btn-primary mt-2">
           رفتن به فروشگاه
         </Link>
@@ -62,7 +62,7 @@ export function CartView() {
         {problems.length > 0 && (
           <div className="flex items-start gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800 ring-1 ring-amber-200">
             <AlertCircle className="mt-0.5 size-4 shrink-0" />
-            موجودی برخی کالاها تغییر کرده است؛ تعداد آن‌ها را اصلاح یا از سبد حذف کنید.
+            موجودی برخی کالاها تغییر کرده است؛ تعداد آن‌ها را اصلاح یا از سبد حذف کنید
           </div>
         )}
         <ul className="card divide-y divide-bone-200 px-5">

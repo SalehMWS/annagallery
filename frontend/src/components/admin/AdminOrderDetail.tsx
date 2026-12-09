@@ -33,7 +33,7 @@ export function AdminOrderDetail({ code }: { code: string }) {
   }, [call, code]);
 
   const setStatus = async (status: OrderStatus) => {
-    if (status === "cancelled" && !confirm("سفارش لغو شود؟ موجودی کالاها بازگردانده می‌شود.")) return;
+    if (status === "cancelled" && !confirm("سفارش لغو شود؟ موجودی کالاها بازگردانده می‌شود")) return;
     setBusy(status);
     setError("");
     try {

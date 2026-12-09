@@ -100,7 +100,7 @@ async function ShopContent({ searchParams }: { searchParams: Promise<SP> }) {
             <div className="card flex flex-col items-center gap-3 px-6 py-20 text-center">
               <SearchX className="size-12 text-turq-400" />
               <p className="text-lg font-bold">محصولی با این مشخصات پیدا نشد</p>
-              <p className="text-sm text-ink-soft">فیلترها را تغییر بده یا همه محصولات را ببین.</p>
+              <p className="text-sm text-ink-soft">فیلترها را تغییر بده یا همه محصولات را ببین</p>
               <Link href="/shop" className="btn-primary mt-3">
                 مشاهده همه محصولات
               </Link>

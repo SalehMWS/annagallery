@@ -27,7 +27,7 @@ export default function AdminProducts() {
   }, [call, q, page, reload]);
 
   const remove = async (p: AdminProductRow) => {
-    if (!confirm(`«${p.name}» حذف شود؟ این کار قابل بازگشت نیست.`)) return;
+    if (!confirm(`«${p.name}» حذف شود؟ این کار قابل بازگشت نیست`)) return;
     await call(`/api/admin/products/${p.id}`, { method: "DELETE" });
     await revalidate();
     setReload((x) => x + 1);

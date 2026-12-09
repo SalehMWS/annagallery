@@ -42,7 +42,7 @@ export default function AdminCategories() {
   };
 
   const remove = async (c: Category) => {
-    if (!confirm(`دسته «${c.name}» حذف شود؟ محصولات آن بدون دسته می‌شوند.`)) return;
+    if (!confirm(`دسته «${c.name}» حذف شود؟ محصولات آن بدون دسته می‌شوند`)) return;
     await call(`/api/admin/categories/${c.id}`, { method: "DELETE" });
     await revalidate();
     await load();

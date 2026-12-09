@@ -20,7 +20,7 @@ export default function LoginPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-turq-950/80 via-turq-900/10 to-transparent" />
           <div className="absolute inset-x-8 bottom-8 text-bone-50">
             <p className="text-2xl font-black">به آنا گالری خوش آمدی</p>
-            <p className="mt-2 text-sm leading-7 text-turq-100">برای ثبت سفارش و پیگیری خریدهایت، با شماره موبایل وارد شو.</p>
+            <p className="mt-2 text-sm leading-7 text-turq-100">برای ثبت سفارش و پیگیری خریدهایت، با شماره موبایل وارد شو</p>
           </div>
         </div>
         <div className="p-8 sm:p-12">

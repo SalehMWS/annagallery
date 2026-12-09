@@ -4,7 +4,7 @@ import { faDate, faNum, toman } from "@/lib/format";
 import type { OrderSummary } from "@/lib/types";
 
 export function OrdersTable({ orders }: { orders: OrderSummary[] }) {
-  if (!orders.length) return <p className="px-6 py-10 text-center text-sm text-ink-soft">سفارشی یافت نشد.</p>;
+  if (!orders.length) return <p className="px-6 py-10 text-center text-sm text-ink-soft">سفارشی یافت نشد</p>;
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">

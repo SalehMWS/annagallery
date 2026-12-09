@@ -32,7 +32,7 @@ export function CheckoutForm() {
   if (!items.length)
     return (
       <div className="card px-6 py-16 text-center">
-        <p className="text-lg font-bold">سبد خرید شما خالی است.</p>
+        <p className="text-lg font-bold">سبد خرید شما خالی است</p>
         <Link href="/shop" className="btn-primary mt-6">
           رفتن به فروشگاه
         </Link>
@@ -69,7 +69,7 @@ export function CheckoutForm() {
     <form action={submit} className="grid gap-8 lg:grid-cols-[1fr_400px]">
       <div className="card p-6 sm:p-8">
         <h1 className="text-xl font-black">اطلاعات گیرنده و آدرس</h1>
-        <p className="mt-1 text-sm text-ink-soft">سفارش از کرمان برای شما ارسال می‌شود.</p>
+        <p className="mt-1 text-sm text-ink-soft">سفارش از کرمان برای شما ارسال می‌شود</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           <Field label="نام و نام خانوادگی" name="full_name" defaultValue={user?.full_name} required minLength={2} autoComplete="name" />
           <Field label="شماره موبایل گیرنده" name="phone" defaultValue={user?.phone} required dir="ltr" inputMode="tel" autoComplete="tel" />
