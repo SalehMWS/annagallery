@@ -54,7 +54,7 @@ async function ProductView({ params }: { params: Promise<{ slug: string }> }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="container-x pb-8 sm:pt-8">
         <nav className="hidden flex-wrap items-center gap-1.5 text-xs text-ink-soft" aria-label="مسیر">
-          <Link href="/" className="hover:text-turq-700">
+          <Link href="/home" className="hover:text-turq-700">
             خانه
           </Link>
           <ChevronLeft className="size-3" />

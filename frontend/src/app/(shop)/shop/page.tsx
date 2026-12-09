@@ -53,7 +53,7 @@ async function ShopContent({ searchParams }: { searchParams: Promise<SP> }) {
       <section className="border-b border-bone-200 bg-gradient-to-b from-turq-50/70 to-transparent">
         <div className="container-x pt-5 pb-4 lg:py-14">
           <nav className="hidden items-center gap-1.5 text-xs text-ink-soft sm:flex" aria-label="مسیر">
-            <Link href="/" className="hover:text-turq-700">
+            <Link href="/home" className="hover:text-turq-700">
               خانه
             </Link>
             <ChevronLeft className="size-3" />

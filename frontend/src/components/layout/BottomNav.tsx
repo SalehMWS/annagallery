@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
-import { Home, LayoutGrid, ShoppingBag, User } from "lucide-react";
+import { Home, LayoutGrid, ShoppingBag, Store, User } from "lucide-react";
 import { cartCount, useCart } from "@/store/cart";
 import { useAuth } from "@/store/auth";
 import { useUI } from "@/store/ui";
@@ -28,7 +28,8 @@ export function BottomNav() {
   const off = "text-ink-soft";
   const dot = <span className="absolute top-0 h-1 w-8 rounded-b-full bg-turq-600" />;
 
-  const isHome = pathname === "/";
+  const isShop = pathname === "/shop";
+  const isHome = pathname === "/home";
   const isAccount = pathname.startsWith("/account") || pathname === "/login";
 
   return (
@@ -37,13 +38,18 @@ export function BottomNav() {
       aria-label="ناوبری اصلی"
     >
       <div className="flex">
-        <Link href="/" className={clsx(tab, isHome ? on : off)}>
-          {isHome && dot}
+        <Link href="/shop" className={clsx(tab, isShop && !menuOpen ? on : off)}>
+          {isShop && !menuOpen && dot}
+          <Store className="size-[22px]" strokeWidth={isShop ? 2.4 : 1.8} />
+          فروشگاه
+        </Link>
+        <Link href="/home" className={clsx(tab, isHome && !menuOpen ? on : off)}>
+          {isHome && !menuOpen && dot}
           <Home className="size-[22px]" strokeWidth={isHome ? 2.4 : 1.8} />
           خانه
         </Link>
-        <button onClick={() => setMenu(true)} className={clsx(tab, menuOpen || pathname === "/shop" ? on : off)}>
-          {(menuOpen || pathname === "/shop") && dot}
+        <button onClick={() => setMenu(true)} className={clsx(tab, menuOpen ? on : off)}>
+          {menuOpen && dot}
           <LayoutGrid className="size-[22px]" strokeWidth={menuOpen ? 2.4 : 1.8} />
           دسته‌بندی‌ها
         </button>

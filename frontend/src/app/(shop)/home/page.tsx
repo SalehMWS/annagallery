@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -7,6 +8,8 @@ import { HeroSlider } from "@/components/shop/HeroSlider";
 import { faNum } from "@/lib/format";
 
 const U = (id: string, w = 1200) => `https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
+
+export const metadata: Metadata = { title: "خانه", alternates: { canonical: "/home" } };
 
 export default async function HomePage() {
   const [categories, newest, featured, sale] = await Promise.all([

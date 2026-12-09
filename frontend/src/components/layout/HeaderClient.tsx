@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Menu, Search, ShoppingBag, User, X, Info, LayoutGrid, Percent, Sparkles } from "lucide-react";
+import { ArrowLeft, Menu, Search, ShoppingBag, User, X, Info, Home, LayoutGrid, Percent, Sparkles } from "lucide-react";
 import { cartCount, useCart } from "@/store/cart";
 import { useAuth } from "@/store/auth";
 import { useUI } from "@/store/ui";
@@ -13,7 +13,7 @@ import { useMounted } from "@/lib/hooks";
 import { faNum } from "@/lib/format";
 import type { Category } from "@/lib/types";
 
-export type NavItem = { href: string; label: string; accent?: boolean };
+export type NavItem = { href: string; label: string; accent?: boolean; wide?: boolean };
 
 /** Floating glass bar that gains a shadow once the page scrolls. */
 export function HeaderShell({ children }: { children: React.ReactNode }) {
@@ -42,8 +42,10 @@ function isActive(href: string, pathname: string, sp: URLSearchParams | null) {
   if (!sp) return false;
   const u = new URL(href, "http://x");
   if (u.pathname !== pathname) return false;
-  for (const [k, v] of u.searchParams) if (sp.get(k) !== v) return false;
-  return true;
+  // exact match of the filter set (page number ignored)
+  const cur = [...sp.entries()].filter(([k]) => k !== "page");
+  const want = [...u.searchParams.entries()];
+  return cur.length === want.length && want.every(([k, v]) => sp.get(k) === v);
 }
 
 /** Desktop links as a segmented control; `live` highlights the current page (needs Suspense). */
@@ -67,7 +69,8 @@ function NavLink({ n, active }: { n: NavItem; active: boolean }) {
       href={n.href}
       aria-current={active ? "page" : undefined}
       className={clsx(
-        "flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition xl:px-4",
+        "flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold whitespace-nowrap transition xl:px-4",
+        n.wide && "hidden xl:flex",
         active ? "bg-white text-turq-700 shadow-sm" : n.accent ? "text-rose hover:bg-white/70" : "text-ink-soft hover:bg-white/70 hover:text-ink",
       )}
     >
@@ -105,6 +108,9 @@ export function HeaderActions() {
         <Search className="size-4" />
         جستجو
       </button>
+      <Link href="/home" className="grid size-10 place-items-center rounded-xl bg-bone-100 text-ink-soft ring-1 ring-bone-200 transition active:scale-95 md:hidden" aria-label="صفحه اصلی">
+        <Home className="size-[18px]" />
+      </Link>
       <button onClick={() => setSearch(true)} className="hidden size-11 place-items-center rounded-full text-ink transition hover:bg-bone-100 hover:text-turq-700 md:grid" aria-label="جستجو">
         <Search className="size-5" />
       </button>
@@ -234,6 +240,7 @@ export function MenuSheet({ categories }: { categories: Category[] }) {
         </div>
         <nav className="mt-6 grid gap-2">
           {[
+            { href: "/home", label: "صفحه اصلی", icon: Home },
             { href: "/shop", label: "همه محصولات", icon: LayoutGrid },
             { href: "/shop?sort=newest", label: "جدیدترین‌ها", icon: Sparkles },
             { href: "/shop?on_sale=true", label: "حراج و تخفیف‌ها", icon: Percent },

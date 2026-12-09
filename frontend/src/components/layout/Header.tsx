@@ -6,8 +6,9 @@ import { HeaderActions, HeaderShell, MenuButton, MenuSheet, NavLinks, SearchOver
 export async function Header() {
   const categories = await getCategories();
   const nav: NavItem[] = [
-    { href: "/shop?sort=newest", label: "جدیدترین‌ها" },
-    ...categories.slice(0, 5).map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name.split("،")[0] })),
+    { href: "/home", label: "خانه" },
+    { href: "/shop", label: "همه محصولات" },
+    ...categories.slice(0, 5).map((c, i) => ({ href: `/shop?category=${c.slug}`, label: c.name.split("،")[0], wide: i >= 3 })),
     { href: "/shop?on_sale=true", label: "حراج", accent: true },
   ];
 

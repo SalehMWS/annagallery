@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="group flex items-center gap-2.5" aria-label="آنا گالری - صفحه اصلی">
+    <Link href="/shop" className="group flex items-center gap-2.5" aria-label="آنا گالری - فروشگاه">
       <LogoMark className="size-9 transition-transform md:size-10 duration-500 group-hover:rotate-[360deg]" />
       <span className="flex flex-col leading-none">
         <span className={clsx("text-lg font-black tracking-tight md:text-xl", light ? "text-bone-50" : "text-ink")}>آنا گالری</span>

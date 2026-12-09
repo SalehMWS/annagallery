@@ -12,7 +12,7 @@ export default function NotFound() {
         <Link href="/shop" className="btn-primary">
           رفتن به فروشگاه
         </Link>
-        <Link href="/" className="btn-outline">
+        <Link href="/home" className="btn-outline">
           صفحه اصلی
         </Link>
       </div>

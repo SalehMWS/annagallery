@@ -5,6 +5,10 @@ const api = new URL(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000");
 const nextConfig: NextConfig = {
   output: "standalone", // small self-contained server for docker
   cacheComponents: true,
+  // visitors land on the shop; the editorial home page lives at /home
+  async redirects() {
+    return [{ source: "/", destination: "/shop", permanent: false }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
