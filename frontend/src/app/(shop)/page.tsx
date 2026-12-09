@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Sparkles, MapPin } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { getCategories, getProducts } from "@/lib/catalog";
 import { ProductGrid } from "@/components/shop/ProductCard";
+import { HeroSlider } from "@/components/shop/HeroSlider";
 import { faNum } from "@/lib/format";
 
 const U = (id: string, w = 1200) => `https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
@@ -14,11 +15,10 @@ export default async function HomePage() {
     getProducts({ featured: true, sort: "popular", page_size: 4 }),
     getProducts({ on_sale: true, sort: "discount", page_size: 4 }),
   ]);
-  const total = categories.reduce((n, c) => n + c.product_count, 0);
 
   return (
     <>
-      <Hero total={total} />
+      <HeroSlider />
       <Categories categories={categories} />
       <Intro />
 
@@ -42,77 +42,6 @@ export default async function HomePage() {
 
       <AboutTeaser />
     </>
-  );
-}
-
-function Hero({ total }: { total: number }) {
-  return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -top-40 left-1/3 size-[36rem] rounded-full bg-turq-200/40 blur-3xl" />
-      <div className="container-x relative grid items-center gap-12 py-12 lg:grid-cols-2 lg:py-20">
-        <div className="animate-fade-up">
-          <span className="inline-flex items-center gap-2 rounded-full border border-turq-200 bg-white/70 px-4 py-1.5 text-xs font-semibold text-turq-700 backdrop-blur">
-            <Sparkles className="size-3.5" />
-            کالکشن پاییز و زمستان ۱۴۰۵
-          </span>
-          <h1 className="mt-6 text-4xl leading-[1.35] font-black text-ink sm:text-5xl lg:text-6xl lg:leading-[1.3]">
-            استایلی که
-            <br />
-            <span className="relative inline-block text-turq-600">
-              شبیه خودت
-              <svg viewBox="0 0 300 20" className="absolute -bottom-2 right-0 w-full text-turq-300" preserveAspectRatio="none" aria-hidden>
-                <path d="M2 14C60 4 140 2 298 10" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-              </svg>
-            </span>{" "}
-            است.
-          </h1>
-          <p className="mt-7 max-w-lg text-lg leading-9 text-ink-soft">
-            آنا گالری؛ از کرمان، برای خانم‌هایی که استایلشان را جدی می‌گیرند. پوشاک، کیف و اکسسوری بانوان، با سلیقه و دقت انتخاب‌شده.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/shop" className="btn-primary px-8 py-4 text-base">
-              ورود به فروشگاه
-              <ArrowLeft className="size-4" />
-            </Link>
-            <Link href="/shop?sort=newest" className="btn-outline px-8 py-4 text-base">
-              جدیدترین‌ها
-            </Link>
-          </div>
-          <dl className="mt-12 flex gap-10">
-            {[
-              [total ? `${faNum(total)}+` : "۴۵+", "محصول منتخب"],
-              ["۷ روز", "ضمانت تعویض"],
-              ["۳۱", "استان، ارسال سراسری"],
-            ].map(([v, l]) => (
-              <div key={l}>
-                <dt className="text-2xl font-black text-ink">{v}</dt>
-                <dd className="mt-1 text-xs text-ink-soft">{l}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-4xl bg-turq-300 shadow-soft">
-            <Image src={U("photo-1509631179647-0177331693ae")} alt="کالکشن جدید آنا گالری" fill preload sizes="(min-width:1024px) 45vw, 90vw" className="object-cover" />
-          </div>
-          <div className="absolute -bottom-6 -right-4 w-40 overflow-hidden rounded-3xl border-4 border-bone-100 shadow-soft sm:-right-10 sm:w-52">
-            <div className="relative aspect-square">
-              <Image src={U("photo-1594223274512-ad4803739b7c", 500)} alt="کیف فیروزه‌ای" fill sizes="210px" className="object-cover" />
-            </div>
-          </div>
-          <div className="absolute top-10 -left-3 flex items-center gap-3 rounded-2xl bg-white/90 p-3 pl-5 shadow-soft backdrop-blur sm:-left-8">
-            <span className="grid size-10 place-items-center rounded-full bg-turq-50 text-turq-600">
-              <MapPin className="size-5" />
-            </span>
-            <div>
-              <p className="text-sm font-bold">از کرمان</p>
-              <p className="text-xs text-ink-soft">به سراسر ایران</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 

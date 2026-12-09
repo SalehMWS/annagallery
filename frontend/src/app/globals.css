@@ -34,6 +34,12 @@
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-slide-in: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-marquee: marquee 30s linear infinite;
+  --animate-progress: progress 6s linear forwards;
+
+  @keyframes progress {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(16px); }
