@@ -37,6 +37,7 @@ export type ProductDetail = ProductCard & {
   description: string;
   variants: Variant[];
   sold_count: number;
+  is_active: boolean;
 };
 
 export type Paginated<T> = { items: T[]; total: number; page: number; pages: number; page_size?: number };

@@ -54,6 +54,7 @@ def product_detail(p: Product) -> ProductDetail:
         description=p.description,
         variants=[VariantOut.model_validate(v) for v in p.variants],
         sold_count=p.sold_count,
+        is_active=p.is_active,
     )
 
 

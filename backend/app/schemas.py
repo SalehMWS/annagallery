@@ -94,6 +94,7 @@ class ProductDetail(ProductCard):
     description: str
     variants: list[VariantOut]
     sold_count: int
+    is_active: bool
 
 
 class ProductPage(BaseModel):
