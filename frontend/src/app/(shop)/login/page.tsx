@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "ورود / ثبت‌نام", robots:
 
 export default function LoginPage() {
   return (
-    <div className="container-x py-12">
+    <div className="container-x py-6 sm:py-12">
       <div className="card mx-auto grid max-w-4xl overflow-hidden md:grid-cols-2">
         <div className="relative hidden min-h-[520px] md:block">
           <Image
@@ -23,7 +23,7 @@ export default function LoginPage() {
             <p className="mt-2 text-sm leading-7 text-turq-100">برای ثبت سفارش و پیگیری خریدهایت، با شماره موبایل وارد شو</p>
           </div>
         </div>
-        <div className="p-8 sm:p-12">
+        <div className="p-6 sm:p-12">
           <Suspense>
             <LoginForm />
           </Suspense>

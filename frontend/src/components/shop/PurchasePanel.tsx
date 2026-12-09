@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
 import { Check, ShoppingBag } from "lucide-react";
 import { api } from "@/lib/api";
-import { faNum, sizeLabel } from "@/lib/format";
+import { faNum, sizeLabel, toman } from "@/lib/format";
 import type { ProductDetail, Variant } from "@/lib/types";
 import { useCart } from "@/store/cart";
 import { QtyStepper } from "@/components/ui/QtyStepper";
@@ -70,7 +70,7 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
   };
 
   return (
-    <div className="mt-8 space-y-7">
+    <div className="mt-6 space-y-6 sm:mt-8 sm:space-y-7">
       <div>
         <p className="mb-3 text-sm font-bold">
           رنگ: <span className="font-normal text-ink-soft">{color}</span>
@@ -123,11 +123,23 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
         </div>
       </div>
 
-      <div className="flex items-stretch gap-3">
+      <div className="flex items-center justify-between md:hidden">
+        <p className="text-sm font-bold">تعداد</p>
         <div className="flex items-center rounded-full border border-bone-300 bg-white px-1">
           <QtyStepper value={qty} max={variant?.stock ?? 1} onChange={setQty} />
         </div>
-        <button onClick={addToCart} disabled={!variant || variant.stock < 1} className={clsx("btn-primary flex-1 py-4 text-base", added && "bg-ink!")}>
+      </div>
+
+      {/* phones: fixed action bar at the bottom of the screen */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-bone-200 bg-white/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-xl md:static md:z-auto md:items-stretch md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
+        <div className="hidden items-center rounded-full border border-bone-300 bg-white px-1 md:flex">
+          <QtyStepper value={qty} max={variant?.stock ?? 1} onChange={setQty} />
+        </div>
+        <div className="shrink-0 md:hidden">
+          <p className="text-[11px] text-ink-soft">قیمت</p>
+          <p className="text-base font-black">{toman(product.price * qty)}</p>
+        </div>
+        <button onClick={addToCart} disabled={!variant || variant.stock < 1} className={clsx("btn-primary flex-1 py-3.5 text-sm md:py-4 md:text-base", added && "bg-ink!")}>
           {added ? (
             <>
               <Check className="size-5" /> به سبد اضافه شد

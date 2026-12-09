@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ChevronLeft, ChevronRight, SearchX } from "lucide-react";
 import { getCategories, getFilters, getProducts, type ProductQuery } from "@/lib/catalog";
 import { GridSkeleton, ProductGrid } from "@/components/shop/ProductCard";
-import { ShopFilters, SortSelect, type ShopParams } from "@/components/shop/ShopFilters";
+import { MobileFilters, ShopFilters, SortSelect, type ShopParams } from "@/components/shop/ShopFilters";
 import { faNum } from "@/lib/format";
 
 export const metadata: Metadata = { title: "فروشگاه", description: "خرید آنلاین پوشاک، کیف و اکسسوری بانوان از آنا گالری" };
@@ -51,8 +51,8 @@ async function ShopContent({ searchParams }: { searchParams: Promise<SP> }) {
   return (
     <>
       <section className="border-b border-bone-200 bg-gradient-to-b from-turq-50/70 to-transparent">
-        <div className="container-x py-10 lg:py-14">
-          <nav className="flex items-center gap-1.5 text-xs text-ink-soft" aria-label="مسیر">
+        <div className="container-x pt-5 pb-4 lg:py-14">
+          <nav className="hidden items-center gap-1.5 text-xs text-ink-soft sm:flex" aria-label="مسیر">
             <Link href="/" className="hover:text-turq-700">
               خانه
             </Link>
@@ -67,9 +67,9 @@ async function ShopContent({ searchParams }: { searchParams: Promise<SP> }) {
               </>
             )}
           </nav>
-          <h1 className="mt-4 text-3xl font-black lg:text-4xl">{title}</h1>
-          <p className="mt-3 text-ink-soft">{subtitle}</p>
-          <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto">
+          <h1 className="text-2xl font-black sm:mt-4 sm:text-3xl lg:text-4xl">{title}</h1>
+          <p className="mt-2 line-clamp-2 text-sm leading-7 text-ink-soft sm:mt-3 sm:text-base">{subtitle}</p>
+          <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:mt-6 sm:px-0">
             <Link href="/shop" className={!params.category ? "chip chip-active shrink-0" : "chip shrink-0"}>
               همه
             </Link>
@@ -82,22 +82,28 @@ async function ShopContent({ searchParams }: { searchParams: Promise<SP> }) {
         </div>
       </section>
 
-      <div className="container-x grid gap-10 py-10 lg:grid-cols-[260px_1fr]">
+      <div className="container-x grid gap-10 pb-10 lg:grid-cols-[260px_1fr] lg:pt-10">
         <ShopFilters params={params} filters={filters} />
         <div>
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <p className="text-sm text-ink-soft">
+          <div className="sticky top-[4.5rem] z-30 -mx-4 mb-4 flex items-center gap-2 border-b border-bone-200 bg-bone-100/90 px-4 py-2.5 backdrop-blur-xl sm:-mx-6 sm:px-6 md:top-[5.25rem] lg:static lg:mx-0 lg:mb-6 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <MobileFilters params={params} filters={filters} total={data.total} />
+            <p className="text-sm text-ink-soft max-lg:hidden">
               <b className="text-ink">{faNum(data.total)}</b> محصول
             </p>
-            <SortSelect params={params} />
+            <div className="ms-auto">
+              <SortSelect params={params} />
+            </div>
           </div>
+          <p className="mb-4 text-xs text-ink-soft lg:hidden">
+            <b className="text-ink">{faNum(data.total)}</b> محصول
+          </p>
           {data.items.length ? (
             <>
               <ProductGrid products={data.items} priorityCount={4} />
               <Pagination params={params} pages={data.pages} />
             </>
           ) : (
-            <div className="card flex flex-col items-center gap-3 px-6 py-20 text-center">
+            <div className="card flex flex-col items-center gap-3 px-6 py-14 text-center sm:py-20">
               <SearchX className="size-12 text-turq-400" />
               <p className="text-lg font-bold">محصولی با این مشخصات پیدا نشد</p>
               <p className="text-sm text-ink-soft">فیلترها را تغییر بده یا همه محصولات را ببین</p>
@@ -128,7 +134,7 @@ function Pagination({ params, pages }: { params: ShopParams; pages: number }) {
   if (pages <= 1) return null;
   const cur = params.page;
   return (
-    <nav className="mt-14 flex items-center justify-center gap-2" aria-label="صفحه‌بندی">
+    <nav className="mt-10 flex flex-wrap items-center justify-center gap-2 sm:mt-14" aria-label="صفحه‌بندی">
       <Link
         href={pageHref(params, Math.max(1, cur - 1))}
         aria-disabled={cur <= 1}
@@ -160,13 +166,13 @@ function ShopSkeleton() {
   return (
     <>
       <div className="border-b border-bone-200 bg-turq-50/50">
-        <div className="container-x animate-pulse py-14">
+        <div className="container-x animate-pulse py-6 lg:py-14">
           <div className="h-3 w-32 rounded bg-bone-300" />
           <div className="mt-5 h-9 w-64 rounded-xl bg-bone-300" />
           <div className="mt-4 h-4 w-96 max-w-full rounded bg-bone-300" />
         </div>
       </div>
-      <div className="container-x grid gap-10 py-10 lg:grid-cols-[260px_1fr]">
+      <div className="container-x grid gap-10 py-6 lg:grid-cols-[260px_1fr] lg:py-10">
         <div className="hidden h-96 animate-pulse rounded-3xl bg-bone-200 lg:block" />
         <GridSkeleton n={8} />
       </div>

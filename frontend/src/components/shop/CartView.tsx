@@ -57,7 +57,7 @@ export function CartView() {
   const problems = quote?.lines.filter((l) => !l.ok) ?? [];
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
+    <div className="mt-5 grid gap-5 pb-20 sm:mt-8 sm:gap-8 md:pb-0 lg:grid-cols-[1fr_380px]">
       <div className="space-y-4">
         {problems.length > 0 && (
           <div className="flex items-start gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800 ring-1 ring-amber-200">
@@ -65,22 +65,22 @@ export function CartView() {
             موجودی برخی کالاها تغییر کرده است؛ تعداد آن‌ها را اصلاح یا از سبد حذف کنید
           </div>
         )}
-        <ul className="card divide-y divide-bone-200 px-5">
+        <ul className="card divide-y divide-bone-200 px-4 sm:px-5">
           {items.map((i) => {
             const line = quote?.lines.find((l) => l.variant_id === i.variantId);
             const soldOut = line && line.available === 0;
             return (
-              <li key={i.variantId} className="flex gap-4 py-5">
-                <Link href={`/product/${i.slug}`} className="relative h-32 w-26 shrink-0 overflow-hidden rounded-2xl bg-bone-200">
+              <li key={i.variantId} className="flex gap-3 py-4 sm:gap-4 sm:py-5">
+                <Link href={`/product/${i.slug}`} className="relative h-28 w-22 sm:h-32 sm:w-26 shrink-0 overflow-hidden rounded-2xl bg-bone-200">
                   <SmartImage src={i.image} alt={i.name} fill sizes="104px" className="object-cover" />
                 </Link>
                 <div className="flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <Link href={`/product/${i.slug}`} className="font-bold hover:text-turq-700">
+                      <Link href={`/product/${i.slug}`} className="text-sm font-bold hover:text-turq-700 sm:text-base">
                         {i.name}
                       </Link>
-                      <p className="mt-1.5 flex items-center gap-2 text-sm text-ink-soft">
+                      <p className="mt-1.5 flex items-center gap-2 text-xs text-ink-soft sm:text-sm">
                         <span className="size-3.5 rounded-full ring-1 ring-ink/10" style={{ background: i.colorHex }} />
                         {i.colorName} · سایز {sizeLabel(i.size)}
                       </p>
@@ -92,7 +92,7 @@ export function CartView() {
                   </div>
                   <div className="mt-auto flex items-center justify-between pt-3">
                     {soldOut ? <span /> : <QtyStepper value={i.qty} max={i.maxStock} onChange={(q) => setQty(i.variantId, q)} />}
-                    <span className="font-black">{toman(i.price * i.qty)}</span>
+                    <span className="text-sm font-black sm:text-base">{toman(i.price * i.qty)}</span>
                   </div>
                 </div>
               </li>
@@ -102,7 +102,7 @@ export function CartView() {
       </div>
       <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
         <FreeShippingBar subtotal={subtotal} />
-        <div className="card p-6">
+        <div className="card p-5 sm:p-6">
           <h2 className="mb-5 font-bold">خلاصه سفارش</h2>
           <OrderTotals subtotal={subtotal} shipping={shipping} total={subtotal + shipping} />
           <Link href="/checkout" aria-disabled={problems.length > 0} className={`btn-primary mt-6 w-full py-4 ${problems.length ? "pointer-events-none opacity-50" : ""}`}>
@@ -114,6 +114,18 @@ export function CartView() {
           </Link>
         </div>
       </aside>
+
+      {/* phones: checkout bar above the tab bar */}
+      <div className="fixed inset-x-0 bottom-[calc(3.9rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-bone-200 bg-white/95 px-4 py-3 backdrop-blur-xl md:hidden">
+        <div className="shrink-0">
+          <p className="text-[11px] text-ink-soft">مبلغ قابل پرداخت</p>
+          <p className="font-black">{toman(subtotal + shipping)}</p>
+        </div>
+        <Link href="/checkout" aria-disabled={problems.length > 0} className={`btn-primary flex-1 py-3.5 ${problems.length ? "pointer-events-none opacity-50" : ""}`}>
+          ادامه و ثبت سفارش
+          <ArrowLeft className="size-4" />
+        </Link>
+      </div>
     </div>
   );
 }

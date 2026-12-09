@@ -52,13 +52,14 @@ export function CartDrawer() {
   const subtotal = cartSubtotal(items);
 
   return (
-    <div className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm" onClick={() => setOpen(false)}>
+    <div className="fixed inset-0 z-[60] animate-fade-in bg-ink/40 backdrop-blur-sm" onClick={() => setOpen(false)}>
       <aside
-        className="absolute inset-y-0 left-0 flex w-full max-w-md animate-slide-in flex-col bg-bone-50 shadow-soft"
+        className="absolute inset-x-0 bottom-0 flex max-h-[90dvh] animate-sheet-up flex-col rounded-t-[2rem] bg-bone-50 shadow-soft md:inset-x-auto md:inset-y-0 md:left-0 md:max-h-none md:w-full md:max-w-md md:animate-slide-in md:rounded-none"
         onClick={(e) => e.stopPropagation()}
         aria-label="سبد خرید"
       >
-        <div className="flex items-center justify-between border-b border-bone-200 px-6 py-5">
+        <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-bone-300 md:hidden" />
+        <div className="flex items-center justify-between border-b border-bone-200 px-5 py-3 md:px-6 md:py-5">
           <h2 className="flex items-center gap-2 text-lg font-bold">
             <ShoppingBag className="size-5 text-turq-600" />
             سبد خرید
@@ -70,7 +71,7 @@ export function CartDrawer() {
         </div>
 
         {items.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 pb-[calc(2rem+env(safe-area-inset-bottom))] text-center">
             <div className="grid size-24 place-items-center rounded-full bg-turq-50">
               <ShoppingBag className="size-10 text-turq-500" />
             </div>
@@ -82,13 +83,13 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="px-6 pt-5">
+            <div className="px-5 pt-4 md:px-6 md:pt-5">
               <FreeShippingBar subtotal={subtotal} />
             </div>
-            <ul className="flex-1 divide-y divide-bone-200 overflow-y-auto px-6">
+            <ul className="flex-1 divide-y divide-bone-200 overflow-y-auto overscroll-contain px-5 md:px-6">
               {items.map((i) => (
-                <li key={i.variantId} className="flex gap-4 py-5">
-                  <Link href={`/product/${i.slug}`} onClick={() => setOpen(false)} className="relative h-28 w-22 shrink-0 overflow-hidden rounded-2xl bg-bone-200">
+                <li key={i.variantId} className="flex gap-3 py-4 md:gap-4 md:py-5">
+                  <Link href={`/product/${i.slug}`} onClick={() => setOpen(false)} className="relative h-24 w-19 md:h-28 md:w-22 shrink-0 overflow-hidden rounded-2xl bg-bone-200">
                     <SmartImage src={i.image} alt={i.name} fill sizes="88px" className="object-cover" />
                   </Link>
                   <div className="flex flex-1 flex-col">
@@ -112,7 +113,7 @@ export function CartDrawer() {
                 </li>
               ))}
             </ul>
-            <div className="space-y-4 border-t border-bone-200 bg-white px-6 py-5">
+            <div className="space-y-3 border-t border-bone-200 bg-white px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:space-y-4 md:px-6 md:py-5">
               <div className="flex items-center justify-between">
                 <span className="text-ink-soft">جمع سبد خرید</span>
                 <span className="text-lg font-black">{toman(subtotal)}</span>

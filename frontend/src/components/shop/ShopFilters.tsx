@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Check, Loader2, SlidersHorizontal, X } from "lucide-react";
 import clsx from "clsx";
 import type { Filters } from "@/lib/types";
-import { sizeLabel } from "@/lib/format";
+import { faNum, sizeLabel } from "@/lib/format";
 
 export type ShopParams = {
   category?: string;
@@ -69,7 +69,7 @@ export function SortSelect({ params }: { params: ShopParams }) {
       <select
         value={params.sort}
         onChange={(e) => go({ ...params, sort: e.target.value })}
-        className="rounded-full border border-bone-300 bg-white py-2 pr-4 pl-8 text-sm font-medium focus:border-turq-500 focus:outline-none"
+        className="h-10 rounded-full border border-bone-300 bg-white pr-4 pl-8 text-sm font-medium focus:border-turq-500 focus:outline-none"
       >
         {SORTS.map((s) => (
           <option key={s.value} value={s.value}>
@@ -81,13 +81,13 @@ export function SortSelect({ params }: { params: ShopParams }) {
   );
 }
 
-export function ShopFilters({ params, filters }: { params: ShopParams; filters: Filters }) {
-  const [open, setOpen] = useState(false);
-  const { go, pending } = useNavigate();
-  const activeCount =
-    params.size.length + params.color.length + (params.min_price !== undefined || params.max_price !== undefined ? 1 : 0) + (params.on_sale ? 1 : 0) + (params.in_stock ? 1 : 0);
+const activeCountOf = (params: ShopParams) =>
+  params.size.length + params.color.length + (params.min_price !== undefined || params.max_price !== undefined ? 1 : 0) + (params.on_sale ? 1 : 0) + (params.in_stock ? 1 : 0);
 
-  const panel = (
+function FilterPanel({ params, filters }: { params: ShopParams; filters: Filters }) {
+  const { go, pending } = useNavigate();
+  const activeCount = activeCountOf(params);
+  return (
     <div className={clsx("space-y-8 transition", pending && "opacity-60")}>
       <div className="flex items-center justify-between">
         <h2 className="flex items-center gap-2 font-bold">
@@ -179,28 +179,63 @@ export function ShopFilters({ params, filters }: { params: ShopParams; filters: 
     </div>
   );
 
+}
+
+/** Desktop sidebar. */
+export function ShopFilters({ params, filters }: { params: ShopParams; filters: Filters }) {
+  return (
+    <aside className="hidden lg:block">
+      <div className="sticky top-28">
+        <FilterPanel params={params} filters={filters} />
+      </div>
+    </aside>
+  );
+}
+
+/** Phones & tablets: button that opens a bottom sheet. */
+export function MobileFilters({ params, filters, total }: { params: ShopParams; filters: Filters; total: number }) {
+  const [open, setOpen] = useState(false);
+  const activeCount = activeCountOf(params);
+
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <>
-      <aside className="hidden lg:block">
-        <div className="sticky top-28">{panel}</div>
-      </aside>
-      <button onClick={() => setOpen(true)} className="btn-outline w-full lg:hidden">
-        <SlidersHorizontal className="size-4" />
-        فیلتر محصولات
-        {activeCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-turq-600 text-[11px] text-white">{activeCount}</span>}
+      <button
+        onClick={() => setOpen(true)}
+        className="flex h-10 items-center gap-2 rounded-full border border-bone-300 bg-white px-4 text-sm font-semibold transition active:scale-95 lg:hidden"
+      >
+        <SlidersHorizontal className="size-4 text-turq-600" />
+        فیلتر
+        {activeCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-turq-600 text-[11px] text-white">{faNum(activeCount)}</span>}
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm lg:hidden" onClick={() => setOpen(false)}>
-          <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-fade-up overflow-y-auto rounded-t-4xl bg-bone-50 p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-4 flex justify-end">
+        <div className="fixed inset-0 z-[60] animate-fade-in bg-ink/40 backdrop-blur-sm lg:hidden" onClick={() => setOpen(false)}>
+          <div
+            className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] animate-sheet-up flex-col rounded-t-[2rem] bg-bone-50 md:inset-x-auto md:right-1/2 md:w-[32rem] md:translate-x-1/2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 pt-3">
+              <span className="w-10" />
+              <span className="h-1.5 w-12 rounded-full bg-bone-300" />
               <button onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-bone-200" aria-label="بستن">
                 <X className="size-5" />
               </button>
             </div>
-            {panel}
-            <button onClick={() => setOpen(false)} className="btn-primary mt-8 w-full">
-              مشاهده نتایج
-            </button>
+            <div className="overflow-y-auto px-5 pt-2 pb-6">
+              <FilterPanel params={params} filters={filters} />
+            </div>
+            <div className="border-t border-bone-200 bg-white px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+              <button onClick={() => setOpen(false)} className="btn-primary w-full py-3.5">
+                مشاهده {faNum(total)} محصول
+              </button>
+            </div>
           </div>
         </div>
       )}

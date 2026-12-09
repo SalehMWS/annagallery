@@ -17,7 +17,7 @@ export const viewport: Viewport = { themeColor: "#15847e" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" className={`${vazir.variable} ${serif.variable} h-full`}>
+    <html lang="fa" dir="rtl" data-scroll-behavior="smooth" className={`${vazir.variable} ${serif.variable} h-full`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
